@@ -1,0 +1,23 @@
+package com.jett.client.mixin;
+
+import com.jett.client.module.Modules;
+import net.minecraft.client.player.ClientInput;
+import net.minecraft.client.player.KeyboardInput;
+import net.minecraft.world.entity.player.Input;
+import net.minecraft.world.phys.Vec2;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+@Mixin(KeyboardInput.class)
+public abstract class KeyboardInputMixin extends ClientInput {
+	/** Freecam: your body stands still while the camera flies. */
+	@Inject(method = "tick", at = @At("TAIL"))
+	private void jetts$freeze(CallbackInfo ci) {
+		if (Modules.FREECAM.isEnabled()) {
+			this.keyPresses = new Input(false, false, false, false, false, false, false);
+			this.moveVector = Vec2.ZERO;
+		}
+	}
+}

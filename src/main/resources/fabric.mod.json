@@ -1,0 +1,25 @@
+{
+	"schemaVersion": 1,
+	"id": "jettsclient",
+	"version": "${version}",
+	"name": "Jett's Client",
+	"description": "A winter-themed utility client: auto crit, player ESP, freecam, speed, xray, inventory HUD, plus dupe/spawn-item commands for your own server.",
+	"authors": ["Jett"],
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["com.jett.client.JettsClient"]
+	},
+	"mixins": [
+		{
+			"config": "jettsclient.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
